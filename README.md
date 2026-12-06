@@ -31,11 +31,11 @@ narayana-murthy-surveillance/
 
 ## What was completed 2026-10-30
 
-- **Backend**: tests re-run 2026-10-30 on Linux, all passing (12 passed, the count already recorded in Quick Start step 4). Final numbers are being reconciled by the coordinator.
+- **Backend**: tests re-run 2026-12-05 on Linux, all passing (176 passed). See Quick Start step 4.
 - **Frontend / Dashboard**: React + TypeScript dashboard built with Vite (see `frontend/README.md`): backend health panel, live events table with polling, restricted-zone alert highlighting, camera filter, and a test-event form. Wired to the real backend API; the API base URL is configurable via `VITE_API_URL` (`frontend/.env.example`).
 - **Vision config**: camera stream URLs, backend host, model path, and event interval moved from hardcoded values to `WAMSS_*` environment variables; `cv2.imshow` is now headless-safe. Not yet verified against a live camera.
 - **Simulation harness**: `shared/simulate.py` seeds the backend with realistic demo data (see the Deploy section).
-- **Workstation activity module** (new 2026-10-30): a smartwatch-style always-on logger in `agent/` records active app/window/process, start/end timestamps, input counts (never keystroke content), idle periods, and a heuristic strain score, with local JSONL spooling and batched sync with backoff. Optional BLE smartwatch heart rate feeds the strain score. First-run consent gate, privacy exclusion list, USB/file-write DLP signals, break reminders with snooze. Backend gained `POST/GET /activity`, `GET /activity/strain-summary`, `GET /presence` (camera + workstation correlation), `GET /focus/daily`, `GET /focus/streaks` (focus score + gamification streaks), `POST /security/events`, `GET /security/alerts`, `GET /policy/rules`, `GET /policy/violations`, plus a weekly digest script (`backend/scripts/weekly_digest.py`). The dashboard has new tabs: Workstation Activity, Presence, Focus Score, Security, Policy, Team. Full pytest suite: 52 passed. See `agent/README.md` and `docs/COMPLETION_2026-10-30.md`.
+- **Workstation activity module** (new 2026-10-30): a smartwatch-style always-on logger in `agent/` records active app/window/process, start/end timestamps, input counts (never keystroke content), idle periods, and a heuristic strain score, with local JSONL spooling and batched sync with backoff. Optional BLE smartwatch heart rate feeds the strain score. First-run consent gate, privacy exclusion list, USB/file-write DLP signals, break reminders with snooze. Backend gained `POST/GET /activity`, `GET /activity/strain-summary`, `GET /presence` (camera + workstation correlation), `GET /focus/daily`, `GET /focus/streaks` (focus score + gamification streaks), `POST /security/events`, `GET /security/alerts`, `GET /policy/rules`, `GET /policy/violations`, plus a weekly digest script (`backend/scripts/weekly_digest.py`). The dashboard has new tabs: Workstation Activity, Presence, Focus Score, Security, Policy, Team. Full pytest suite: 103 passed, 1 skipped (verified 2026-12-05). See `agent/README.md` and `docs/COMPLETION_2026-10-30.md`.
 - **Employee notice and consent:** deployments of the workstation agent must include employee notice and consent per applicable workplace law before installing it on any workstation.
 - **Round 4 (2026-10-30, literature-driven build):** ML stress dynamics engine (`agent/ml_stress.py`, 27 keystroke/mouse features, 60 s windows, per-user baselines, unsupervised score + supervised training CLI `agent/train.py`), session fatigue detection (`agent/fatigue.py`, k-NN per Acien 2022), behavioral/HR fusion (`agent/fusion.py`, early + late with missing-modality masking) wired into the agent behind `WAMSS_STRAIN_PIPELINE=1`, privacy-preserving vision mode (`WAMSS_PRIVACY_MODE`, in-memory frames, aggregates only, optional MediaPipe), USB anomaly upgrade (first-seen serials, allowlist, BadUSB heuristic, off-hours mounts) plus CERT-style hours baselining (`GET /hours/baseline`, `GET /hours/anomaly`), and a full deployment pack (`deploy/`: one-command deploy, agent installers, preflight, backup/restore, runbook in `docs/DEPLOYMENT_PACK.md`). Backend also gained `ml_stress_score` on activity records and `GET /activity/strain-summary`.
 
@@ -81,7 +81,7 @@ DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/DBNAME
 pytest -v
 ```
 
-Expect **12 passed**. The suite uses a throwaway SQLite database and needs no services running.
+Expect **176 passed**. The suite uses a throwaway SQLite database and needs no services running.
 
 ### 5. Start the API
 
